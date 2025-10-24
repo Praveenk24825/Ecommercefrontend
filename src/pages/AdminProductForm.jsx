@@ -39,7 +39,7 @@ export default function AdminProductForm({ fetchProducts, editingProduct, setEdi
       <input name="countInStock" value={form.countInStock} onChange={handleChange} type="number" placeholder="Stock Count" className="border p-2 rounded-lg focus:ring-2 focus:ring-purple-500" required />
       <input name="imageUrl" value={form.imageUrl} onChange={handleChange} placeholder="Image URL" className="border p-2 rounded-lg focus:ring-2 focus:ring-purple-500" required />
       <textarea name="description" value={form.description} onChange={handleChange} placeholder="Description" className="border p-2 rounded-lg focus:ring-2 focus:ring-purple-500" required />
-      <button className="bg-gradient-to from-purple-500 to-pink-500 text-white px-6 py-2 rounded-lg hover:scale-105 transition">
+      <button className="bg-gradient-to from-purple-500 to-pink-500 text-purple-600 px-6 py-2 rounded-lg hover:scale-105 transition">
         {editingProduct ? "Update Product" : "Add Product"}
       </button>
     </form>

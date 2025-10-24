@@ -50,7 +50,7 @@ export default function AdminRegister() {
             className="border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
             required
           />
-          <button className="bg-gradient-to from-purple-600 to-pink-500 text-white py-3 rounded-xl font-semibold hover:scale-105 transition transform">
+          <button className="bg-gradient-to from-purple-600 to-pink-500 text-purple-400 py-3 rounded-xl font-semibold hover:scale-105 transition transform">
             Register
           </button>
         </form>

@@ -31,8 +31,13 @@ export function CartProvider({ children }) {
   const updateQuantity = (id, qty) =>
     setCart(cart.map((p) => (p._id === id ? { ...p, quantity: qty } : p)));
 
+  // <-- CLEAR CART FUNCTION
+  const clearCart = () => setCart([]);
+
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity }}>
+    <CartContext.Provider
+      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart }}
+    >
       {children}
     </CartContext.Provider>
   );

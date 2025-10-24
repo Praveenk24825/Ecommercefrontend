@@ -74,7 +74,7 @@ export default function Login() {
       const res = await API.post("/auth/login", { email, password });
       localStorage.setItem("userInfo", JSON.stringify(res.data));
       alert("✅ Login successful!");
-      navigate("/user/account");
+      navigate("/");
     } catch (err) {
       alert(err.response?.data?.message || "❌ Login failed! Check email/password.");
     }
@@ -101,7 +101,7 @@ export default function Login() {
             className="border p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
             required
           />
-          <button className="bg-gradient-to from-purple-600 to-pink-500 text-white py-3 rounded-xl font-semibold hover:scale-105 transition transform">
+          <button className="bg-gradient-to from-purple-600 to-pink-500 text-purple-600 py-3 rounded-xl font-semibold hover:scale-105 transition transform">
             Login
           </button>
         </form>

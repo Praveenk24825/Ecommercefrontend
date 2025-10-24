@@ -1,33 +1,37 @@
-import { Link } from "react-router-dom";
-import { useContext, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../context/CartContext";
 import { FaShoppingCart, FaUser, FaUserShield, FaHome } from "react-icons/fa";
 
 export default function Navbar() {
-  const { cart } = useContext(CartContext);
+  const { cart, clearCart } = useContext(CartContext); // <-- get clearCart
   const [menuOpen, setMenuOpen] = useState(false);
+  const [userInfo, setUserInfo] = useState(null);
+  const [adminInfo, setAdminInfo] = useState(null);
+  const navigate = useNavigate();
 
-  const userInfo = localStorage.getItem("userInfo")
-    ? JSON.parse(localStorage.getItem("userInfo"))
-    : null;
-  const adminInfo = localStorage.getItem("adminInfo")
-    ? JSON.parse(localStorage.getItem("adminInfo"))
-    : null;
+  useEffect(() => {
+    setUserInfo(localStorage.getItem("userInfo") ? JSON.parse(localStorage.getItem("userInfo")) : null);
+    setAdminInfo(localStorage.getItem("adminInfo") ? JSON.parse(localStorage.getItem("adminInfo")) : null);
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("userInfo");
     localStorage.removeItem("adminInfo");
-    window.location.reload();
+    setUserInfo(null);
+    setAdminInfo(null);
+    clearCart();          // <-- clear cart on logout
+    setMenuOpen(false);   // close mobile menu if open
+    navigate("/login");   // redirect to login page
   };
+
+  const cartCount = Array.isArray(cart) ? cart.length : 0;
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
         {/* Logo / Home */}
-        <Link
-          to="/"
-          className="flex items-center text-2xl font-bold text-purple-600 hover:text-purple-800 transition"
-        >
+        <Link to="/" className="flex items-center text-2xl font-bold text-purple-600 hover:text-purple-800 transition">
           <FaHome className="mr-2" /> E-Shop
         </Link>
 
@@ -35,19 +39,13 @@ export default function Navbar() {
         <div className="hidden md:flex items-center space-x-6 font-semibold text-gray-700">
           <Link to="/" className="hover:text-purple-600 transition">Home</Link>
           <Link to="/products" className="hover:text-purple-600 transition">Products</Link>
-          <Link
-            to="/cart"
-            className="flex items-center hover:text-purple-600 transition relative"
-          >
+          <Link to="/cart" className="flex items-center hover:text-purple-600 transition relative">
             <FaShoppingCart className="mr-1" /> Cart
-            {cart.length > 0 && (
-              <span className="ml-1 bg-purple-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                {cart.length}
-              </span>
+            {cartCount > 0 && (
+              <span className="ml-1 bg-purple-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">{cartCount}</span>
             )}
           </Link>
 
-          {/* Role-based links */}
           {userInfo && !adminInfo && (
             <>
               <Link to="/user/account" className="hover:text-purple-600 transition">{userInfo.name}</Link>
@@ -75,12 +73,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <div className="md:hidden">
           <button onClick={() => setMenuOpen(!menuOpen)} className="focus:outline-none">
-            <svg
-              className="w-6 h-6 text-purple-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {menuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               ) : (
@@ -96,7 +89,7 @@ export default function Navbar() {
         <div className="md:hidden bg-purple-50 px-4 pb-4 space-y-3 font-semibold text-gray-700">
           <Link to="/" className="block hover:text-purple-600 transition">Home</Link>
           <Link to="/products" className="block hover:text-purple-600 transition">Products</Link>
-          <Link to="/cart" className="block hover:text-purple-600 transition">Cart ({cart.length})</Link>
+          <Link to="/cart" className="block hover:text-purple-600 transition">Cart ({cartCount})</Link>
 
           {userInfo && !adminInfo && (
             <>
